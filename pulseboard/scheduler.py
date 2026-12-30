@@ -119,7 +119,7 @@ class Scheduler:
                 self._tick()
             except asyncio.CancelledError:
                 raise
-            except Exception:  # noqa: BLE001 - the loop must survive any error
+            except Exception:
                 logger.exception("scheduler tick failed")
             wake = self._wake
             if wake is None:
@@ -127,7 +127,7 @@ class Scheduler:
                 continue
             try:
                 await asyncio.wait_for(wake.wait(), timeout=self._tick_seconds)
-            except (TimeoutError, asyncio.TimeoutError):
+            except TimeoutError:
                 pass
             wake.clear()
 
@@ -189,5 +189,5 @@ class Scheduler:
                 logger.debug("monitor %s was deleted before its check was stored", monitor_id)
         except asyncio.CancelledError:
             raise
-        except Exception:  # noqa: BLE001 - a failing check must not kill the loop
+        except Exception:
             logger.exception("check for monitor %s failed", monitor_id)

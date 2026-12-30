@@ -60,7 +60,7 @@ async def probe(
             _get(client, url, httpx.Timeout(timeout_seconds)),
             timeout=timeout_seconds,
         )
-    except (TimeoutError, asyncio.TimeoutError, httpx.TimeoutException):
+    except (TimeoutError, httpx.TimeoutException):
         error = f"timeout after {_format_seconds(timeout_seconds)}s"
     except Exception as exc:  # noqa: BLE001 - a probe must never raise
         error = f"connection error: {_describe(exc)}"
@@ -71,7 +71,7 @@ async def probe(
         else:
             error = f"HTTP {status_code}"
 
-    duration_ms = max(0, int(round((time.monotonic() - started) * 1000)))
+    duration_ms = max(0, round((time.monotonic() - started) * 1000))
     return CheckResult(
         at=at,
         ok=ok,

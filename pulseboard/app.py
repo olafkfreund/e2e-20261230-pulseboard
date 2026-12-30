@@ -124,7 +124,7 @@ def create_app(
 
     @app.get("/api/incidents", response_model=list[Incident])
     def list_incidents(
-        request: Request, open: bool = Query(default=False)  # noqa: A002
+        request: Request, open: bool = Query(default=False)
     ) -> list[dict[str, Any]]:
         return _repo(request).list_incidents(open_only=open)
 
