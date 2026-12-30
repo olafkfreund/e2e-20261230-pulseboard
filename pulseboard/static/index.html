@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulseboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pulseboard</h1>
+    <section id="summary" class="summary" aria-label="Summary">
+      <span class="stat">Total: <strong id="sum-total">0</strong></span>
+      <span class="stat stat-up">Up: <strong id="sum-up">0</strong></span>
+      <span class="stat stat-down">Down: <strong id="sum-down">0</strong></span>
+      <span class="stat stat-unknown">Unknown: <strong id="sum-unknown">0</strong></span>
+      <span class="stat stat-paused">Paused: <strong id="sum-paused">0</strong></span>
+    </section>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="alert" aria-live="assertive" hidden></div>
+
+    <section class="card">
+      <h2>Add monitor</h2>
+      <form id="add-form" novalidate>
+        <label>Name
+          <input type="text" name="name" required maxlength="200" autocomplete="off">
+        </label>
+        <label>URL
+          <input type="text" name="url" required placeholder="https://example.com/health" autocomplete="off">
+        </label>
+        <label>Interval (s)
+          <input type="number" name="interval_seconds" value="60" min="1" max="3600" step="1">
+        </label>
+        <label>Timeout (s)
+          <input type="number" name="timeout_seconds" value="5" min="1" max="30" step="1">
+        </label>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Monitors</h2>
+      <table id="monitors-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">URL</th>
+            <th scope="col">State</th>
+            <th scope="col">Last checked</th>
+            <th scope="col">Paused</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="monitors-body"></tbody>
+      </table>
+      <p id="monitors-empty" class="empty">No monitors yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>Open incidents</h2>
+      <ul id="incidents-list" class="incidents"></ul>
+      <p id="incidents-empty" class="empty">No open incidents.</p>
+    </section>
+
+    <p class="footer">Last refreshed: <span id="refreshed">never</span></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
